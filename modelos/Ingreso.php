@@ -1,0 +1,113 @@
+<?php
+//incluir la conexion de base de datos
+require "../config/Conexion.php";
+class Ingreso
+{
+
+
+    //implementamos nuestro constructor
+    public function __construct() {}
+
+    //metodo insertar registro
+    public function insertar($id_cliente, $id_usuario, $id_comprobante, $id_metodo_pago, $numero_comprobante, $fecha_hora, $impuesto, $total_ingreso, $descripcion, $id_articulo, $cantidad, $precio_ingreso, $descuento)
+    {
+        $sql = "INSERT INTO ingreso (id_cliente,id_usuario,id_comprobante,id_metodo_pago,numero_comprobante,fecha_hora,impuesto,total_ingreso,descripcion,id_estado_ingreso) VALUES ('$id_cliente','$id_usuario','$id_comprobante','$id_metodo_pago','$numero_comprobante','$fecha_hora','$impuesto','$total_ingreso','$descripcion','1')";
+        //return ejecutarConsulta($sql);
+        $id_ingresonew = ejecutarConsulta_retornarID($sql);
+        $num_elementos = 0;
+        $sw = true;
+        while ($num_elementos < count($id_articulo)) {
+
+            $sql_detalle = "INSERT INTO detalle_ingreso (id_ingreso,id_articulo,cantidad,precio_ingreso,descuento) VALUES('$id_ingresonew','$id_articulo[$num_elementos]','$cantidad[$num_elementos]','$precio_ingreso[$num_elementos]','$descuento[$num_elementos]')";
+
+            ejecutarConsulta($sql_detalle) or $sw = false;
+
+            $sql_actualizar_stock = "UPDATE articulo 
+                                 SET stock = stock - {$cantidad[$num_elementos]} 
+                                 WHERE id_articulo = '{$id_articulo[$num_elementos]}'";
+            ejecutarConsulta($sql_actualizar_stock) or $sw = false;
+
+            $num_elementos = $num_elementos + 1;
+        }
+        return $sw;
+    }
+
+    public function anular($id_ingreso)
+    {
+        $sql = "UPDATE ingreso SET id_estado_ingreso='2' WHERE id_ingreso='$id_ingreso'";
+        return ejecutarConsulta($sql);
+    }
+
+    //implementar un metodopara mostrar los datos de unregistro a modificar
+    public function mostrar($id_ingreso)
+    {
+        $sql = "SELECT * FROM ingreso WHERE id_ingreso='$id_ingreso'";
+        return ejecutarConsultaSimpleFila($sql);
+    }
+
+
+    public function listarDetalle($id_ingreso)
+    {
+        $sql = "SELECT dv.id_ingreso,dv.id_articulo,a.nombre,dv.cantidad,dv.precio_ingreso,dv.descuento,(dv.cantidad*dv.precio_ingreso-dv.descuento) as subtotal FROM detalle_ingreso dv INNER JOIN articulo a ON dv.id_articulo=a.id_articulo WHERE dv.id_ingreso='$id_ingreso'";
+        return ejecutarConsulta($sql);
+    }
+
+    //listar registros
+    public function listar($id_usuario, $id_cargo)
+    {
+        if ($id_cargo == 1 or $id_cargo == 2) {
+            $sql = "SELECT
+                    ingreso.id_ingreso,
+                    ingreso.fecha_hora,
+                    usuario.nombre as usuario,
+                    ingreso.tipo_ingreso,
+                    ingreso.numero_comprobante,
+                    metodo_pago.nombre as metodo_pago,
+                    ingreso.monto_ingreso,
+                    ingreso.estado,
+                    ingreso.numero_comprobante,
+                    tienda.nombre AS nombre_tienda
+                    FROM
+                    ingreso
+                    INNER JOIN usuario ON ingreso.id_usuario = usuario.id_usuario
+                    INNER JOIN metodo_pago ON ingreso.id_metodo_pago = metodo_pago.id_metodo_pago
+                    INNER JOIN tienda ON ingreso.id_tienda = tienda.id_tienda
+                    ORDER BY ingreso.id_ingreso DESC";
+            return ejecutarConsulta($sql);
+        }else {
+            $sql = "SELECT
+                    ingreso.id_ingreso,
+                    ingreso.fecha_hora,
+                    usuario.nombre as usuario,
+                    ingreso.tipo_ingreso,
+                    ingreso.numero_comprobante,
+                    metodo_pago.nombre as metodo_pago,
+                    ingreso.monto_ingreso,
+                    ingreso.estado,
+                    ingreso.numero_comprobante,
+                    tienda.nombre AS nombre_tienda
+                    FROM
+                    ingreso
+                    INNER JOIN usuario ON ingreso.id_usuario = usuario.id_usuario
+                    INNER JOIN metodo_pago ON ingreso.id_metodo_pago = metodo_pago.id_metodo_pago
+                    INNER JOIN tienda ON ingreso.id_tienda = tienda.id_tienda
+                    WHERE ingreso.id_usuario = '$id_usuario'
+                    ORDER BY ingreso.id_ingreso DESC";
+            return ejecutarConsulta($sql);
+
+        }
+    }
+
+
+    public function ingresocabecera($id_ingreso)
+    {
+        $sql = "SELECT v.id_ingreso, v.id_cliente, p.nombre AS cliente, p.direccion, p.id_documento, p.numero_documento, p.email, p.telefono, v.id_usuario, u.nombre AS usuario, v.id_comprobante, v.numero_comprobante, DATE(v.fecha_hora) AS fecha, v.impuesto, v.total_ingreso FROM ingreso v INNER JOIN cliente p ON v.id_cliente=p.id_cliente INNER JOIN usuario u ON v.id_usuario=u.id_usuario WHERE v.id_ingreso='$id_ingreso'";
+        return ejecutarConsulta($sql);
+    }
+
+    public function ingresodetalles($id_ingreso)
+    {
+        $sql = "SELECT a.nombre AS articulo, a.modelo, d.cantidad, d.precio_ingreso, d.descuento, (d.cantidad*d.precio_ingreso-d.descuento) AS subtotal FROM detalle_ingreso d INNER JOIN articulo a ON d.id_articulo=a.id_articulo WHERE d.id_ingreso='$id_ingreso'";
+        return ejecutarConsulta($sql);
+    }
+}

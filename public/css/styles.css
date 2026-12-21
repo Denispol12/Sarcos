@@ -1,0 +1,364 @@
+/* Variables globales */
+:root {
+  --primary-color: #e74c3c;
+  --secondary-color: #f39c12;
+  --light-color: #fff;
+  --text-color: #666;
+  --background-color: #f8f9fa;
+  --font-family: 'Gotham', 'Arial', sans-serif;
+  --transition-speed: 0.3s;
+  --border-radius: 15px;
+  --box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Base */
+body {
+  margin: 0;
+  padding: 0px 0;
+  min-height: 100vh;
+  font-family: var(--font-family);
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+/* Caja de la calculadora */
+.calculator-box {
+  background: var(--light-color);
+  padding: 30px;
+  margin-bottom: 30px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  animation: fadeIn 0.5s ease-out;
+}
+
+.header-branding {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* Logo */
+.logo-img {
+  display: block;
+  max-width: 280px;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 20px;
+  object-fit: contain;
+}
+
+/* Texto de bienvenida */
+.welcome-text {
+  font-size: 1.1rem;
+  color: var(--primary-color);
+  margin-bottom: 30px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Formularios */
+.form-label {
+  color: var(--text-color);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.input-group-text {
+  background-color: var(--primary-color);
+  color: var(--light-color);
+  border: none;
+  min-width: 40px;
+  justify-content: center;
+}
+
+.form-control,
+.form-select {
+  border: 1px solid #ddd;
+  padding: 0.6rem 1rem;
+  transition: border-color var(--transition-speed);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 5px rgba(243, 156, 18, 0.5);
+  outline: none;
+}
+
+/* Botón principal */
+.btn-primary {
+  background-color: var(--primary-color);
+  border: none;
+  font-weight: 700;
+  font-family: var(--font-family);
+  color: var(--light-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: none !important; /* Forzar sin animación */
+  cursor: pointer;
+}
+/* Estilos para el estado hover del botón */
+/* .btn-primary:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+} */
+
+/* Estilos para la tabla */
+.table {
+  width: 100%;
+  margin-top: 0px;
+  border-collapse: collapse;
+  background-color: var(--light-color);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table thead {
+  background-color: var(--primary-color);
+  color: var(--light-color);
+}
+
+.table thead th {
+  padding: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.table tbody td {
+  padding: 12px 15px;
+  border: 1px solid #eee;
+  color: var(--text-color);
+}
+
+.table tbody tr:hover {
+  background-color: #e4e1dd;
+}
+
+/* Fila de totales */
+.total-row {
+  background-color: var(--background-color);
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+/* Print button styles */
+.btn-print {
+  background-color: var(--primary-color);
+  border: none;
+  padding: 12px 30px;
+  font-weight: 700;
+  font-family: var(--font-family);
+  color: var(--light-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all var(--transition-speed) ease;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-print:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-print::before {
+  content: "\f02f";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  margin-right: 8px;
+}
+
+/* Estilos responsive */
+@media (max-width: 768px) {
+  .calculator-box {
+    padding: 20px;
+    margin: 15px;
+  }
+  
+  .welcome-text {
+    font-size: 1.2rem;
+  }
+  
+  .table-responsive {
+    font-size: 14px;
+    overflow-x: auto;
+  }
+  
+  .btn-print {
+    width: 100%;
+    margin: 10px 0;
+  }
+}
+
+/* Print-specific styles */
+@media print {
+  .btn-print,
+  .btn-primary {
+    display: none;
+  }
+  
+  body {
+    background: none;
+    padding: 0;
+  }
+  
+  .calculator-box {
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Animación de entrada */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estilos personalizados para el modal de confirmación (Bootstrap 3) */
+.modal-content {
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    background-color: #337ab7;
+    color: #fff;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.modal-header .close {
+    color: #fff;
+    opacity: 0.8;
+}
+
+.modal-header .close:hover {
+    opacity: 1;
+}
+
+.modal-title {
+    font-weight: 600;
+}
+
+.list-group-item {
+    border: none;
+    padding: 10px 15px;
+    font-size: 14px;
+}
+
+.list-group-item strong {
+    color: #333;
+    font-weight: 600;
+}
+
+.list-group-item .text-muted {
+    font-weight: 500;
+    color: #777;
+}
+
+.panel-default {
+    border-color: #ddd;
+    border-radius: 6px;
+}
+
+.panel-body {
+    padding: 15px;
+}
+
+.btn-primary {
+    background-color: #337ab7;
+    border-color: #2e6da4;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #286090;
+    border-color: #204d74;
+}
+
+.btn-default {
+    border-color: #ccc;
+    color: #333;
+}
+
+.btn-default:hover {
+    background-color: #e6e6e6;
+    border-color: #adadad;
+}
+
+/* Calendario */
+        #calendar {
+            max-width: 100%;
+            margin: 20px auto;
+            padding: 0 10px;
+        }
+        .layout-header-body {
+            padding: 20px;
+        }
+        .sections {
+            margin-bottom: 20px;
+        }
+        .form-hz {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .field-hz {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .field-hz label {
+            margin-bottom: 0;
+            white-space: nowrap;
+        }
+        #eventoContactoDropDown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            max-height: 200px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            display: none;
+            z-index: 1000;
+        }
+        #eventoContactoDropDown.show {
+            display: block;
+        }
+        .contact-item {
+            padding: 8px;
+            cursor: pointer;
+        }
+        .contact-item:hover {
+            background-color: #f5f5f5;
+        }
+        @media (max-width: 768px) {
+            .mb-hide {
+                display: none;
+            }
+        }

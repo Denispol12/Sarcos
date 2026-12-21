@@ -1,0 +1,399 @@
+#catalogo-container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/*************************************************************
+ *  ESTILOS PARA LAS TARJETAS
+ *************************************************************/
+
+.product-col {
+    margin-bottom: 20px;
+    /* espacio entre filas */
+}
+
+/* Tarjeta de producto */
+.product-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 10px;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Sección de la imagen (ahora más grande) */
+/* .product-card-image {
+    background-color: #f8f8f8;
+    text-align: center;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-card-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+} */
+
+.product-card-image {
+
+    object-fit: contain;
+    text-align: center;
+    /* Si usas AdminLTE o Bootstrap, podrías omitir un alto fijo
+     y dejar que crezca según el contenido. */
+    padding: 2px;
+}
+
+.product-card-image img {
+    /* Forzamos un tamaño fijo */
+    width: 95%;
+    height: 225px;
+    /* Ajusta según tu preferencia */
+    object-fit: contain;
+    /* Para centrar la imagen en su contenedor */
+    display: block;
+    margin: 0 auto;
+}
+
+img {
+    transition: transform 0.5s ease;
+    /* Define la duración y la suavidad de la animación */
+}
+
+img:hover {
+    transform: scale(1.15);
+    /* Aumenta el tamaño de la imagen al 110% al pasar el mouse */
+}
+
+
+/* Sección de contenido */
+.product-card-body {
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.product-brand {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.product-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.product-price {
+    font-size: 20px;
+    color: #e51c23;
+    /* color rojo */
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.product-discount {
+    text-align: center;
+    width: 35%;
+    background-color: #ff0000;
+    border-radius: 0 0 10px 0;
+    color: #ffffff;
+    /* verde */
+    font-size: 20px;
+
+}
+
+.product-price-original {
+    font: size 14px;
+    text-decoration: line-through;
+    color: #999;
+    margin-bottom: 5px;
+}
+
+.product-stock {
+    font-size: 12px;
+    margin-bottom: 6px;
+    color: rgb(61, 2, 138);
+}
+
+.product-description {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 12px;
+    flex: 1;
+    /* para empujar el botón al fondo */
+}
+
+/* Botones */
+/* .product-card-body .btn {
+    margin-right: 5px;
+    margin-bottom: 5px;
+} */
+
+/* Texto de “Patrocinado”, “Retira mañana”, etc. */
+.product-info {
+    font-size: 14px;
+    color: #4caf50;
+    margin-bottom: 5px;
+}
+
+.product-sponsored {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: 10px;
+}
+
+/*************************************************************
+   *  ESTILOS PARA EL MODAL (VENTANA FLOTANTE)
+   *************************************************************/
+
+/* Contenido del modal con borde redondeado y sombra */
+.custom-modal .modal-content {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Encabezado con degradé y título centrado */
+.custom-modal .modal-header {
+    /* Degradé de ejemplo: azul claro a azul más fuerte */
+    background: linear-gradient(90deg, #ea9e9e 0%, #F52718 100%);
+    color: #fff;
+    border-bottom: none;
+    padding: 15px 20px;
+
+    /* Flex para centrar el título y colocar la X en la esquina */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* centra el título */
+    position: relative;
+    /* para posicionar la X */
+}
+
+/* Título en blanco y un poco más grande */
+.custom-modal .modal-title {
+    font-weight: 600;
+    font-size: 1.4rem;
+    margin: 0 auto;
+}
+
+/* La X (botón de cierre) se va a la esquina superior derecha */
+.custom-modal .modal-header .close {
+    outline: none;
+    font-size: 1.5rem;
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    color: #fff;
+    /* Para que la X sea blanca */
+}
+
+/* Cuerpo del modal con un fondo muy claro */
+.custom-modal .modal-body {
+    background: #fafafa;
+}
+
+/* Estructura en 2 columnas (imagen - detalles) */
+.custom-modal .modal-body .row {
+    margin: 0;
+}
+
+/* Columna izquierda (imagen) con borde divisorio */
+.custom-modal .modal-body .row .col-md-5 {
+    border-right: 1px solid #eee;
+    margin-bottom: 15px;
+    /* Para que la imagen tenga espacio vertical */
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Imagen más grande y centrada */
+.custom-modal .modal-body .row .col-md-5 img {
+    width: 350px;
+    /* Ajusta a tu gusto */
+    height: 280px;
+    /* Ajusta a tu gusto */
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+
+    transition: transform 0.2s ease;
+}
+
+.custom-modal .modal-body .row .col-md-5 img:hover {
+    transform: scale(1.03);
+    border-color: #aaa;
+}
+
+/* Columna derecha (detalles) con algo de padding lateral */
+.custom-modal .modal-body .row .col-md-7 {
+    padding: 10px 20px;
+}
+
+/* Textos del modal */
+.custom-modal .modal-body p {
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: #555;
+    line-height: 1.4;
+}
+
+.custom-modal .modal-body p strong {
+    color: #333;
+    font-size: 16px;
+}
+
+/* Footer sin borde superior */
+.custom-modal .modal-footer {
+    border-top: none;
+    padding: 10px 20px;
+    background: #f9f9f9;
+}
+
+/* Botón de Cerrar en rojo */
+.custom-modal .modal-footer .btn-secondary {
+    background-color: #f44336;
+    border-color: #f44336;
+    color: #fff;
+}
+
+.custom-modal .modal-footer .btn-secondary:hover {
+    background-color: #e53935;
+    border-color: #e53935;
+}
+
+/* Contenedor general del header con filtros */
+.catalog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 10px 15px;
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+
+/* Título */
+.catalog-title h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #333;
+}
+
+/* Contenedor de filtros */
+.catalog-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Selects de filtros */
+.catalog-filters select {
+    width: 140px;
+    padding: 5px;
+    font-size: 14px;
+}
+
+/* Botón para limpiar filtros */
+.btn-clear-filters,
+.btn-imprimir {
+    background-color: #f44336;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-clear-filters:hover,
+.btn-imprimir:hover {
+    background-color: #e53935;
+}
+
+.product-buttons {
+    width: 100%;
+    margin-top: auto;
+    /* Empuja los botones al final del contenedor */
+    display: flex;
+    gap: 5px;
+    flex-direction: column;
+    /* Espacio entre botones */
+}
+
+.btn-catalogo {
+    background: #F52718;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .product-col {
+        width: 33.3%;
+        float: left;
+    }
+
+    .product-card-image img {
+        height: 100px;
+    }
+}
+
+@media (max-width: 576px) {
+    .catalog-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .catalog-title h1 {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .catalog-filters {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .catalog-filters select {
+        width: 100px;
+        font-size: 12px;
+        padding: 3px;
+    }
+
+    .btn-clear-filters,
+    .btn-imprimir {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+
+    .product-col {
+        width: 50%;
+    }
+}
+
+@media (max-width: 400px) {
+    .btn-catalogo {
+        font-size: 11px;
+    }
+}
